@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja" data-ready-marker="html.ready">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水紋工房 MIZUMON｜墨流しの工房</title>
+<meta name="description" content="水紋工房（MIZUMON）：水に浮かべた墨を紙に写す、墨流しの小さな工房です。作品の紹介と体験の予約はこちらから。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking the first paint (the headline shows in the system heavy sans first) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Zen+Kaku+Gothic+New:wght@500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Zen+Kaku+Gothic+New:wght@500&display=swap"></noscript>
+<style>
+/* Measured on the reference at 1440×900: padding 2rem, headline 10vw / 0.9, three lines
+   left · right · centre, nav 2rem from the edges. The page is the effect only: one light grey screen. */
+:root { --paper: #f2f2f2; --ink: #000; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body { font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; font-weight: 500; color: var(--ink); }
+
+/* the section: one screen; isolation keeps the ink layer's stacking inside the section */
+.ft { position: relative; isolation: isolate; height: 100vh; height: 100svh; padding: 2rem; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: var(--paper); color: var(--ink); touch-action: pan-y; }
+
+.ft-nav { position: absolute; top: 0; left: 0; width: 100%; padding: 2rem; display: flex; gap: 1rem; justify-content: space-between; align-items: flex-start; z-index: 2; }
+.ft-nav a { display: inline-block; position: relative; color: var(--ink); text-decoration: none; font-size: .8125rem; line-height: 1.4; letter-spacing: .06em; }
+.ft-logo { font-family: Inter, "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: 1rem !important; letter-spacing: -.02em !important; text-transform: uppercase; }
+.ft-links { display: flex; gap: 4rem; list-style: none; }
+/* hover / focus: a 2 px ink line wipes in under the label from the left in 0.25 s */
+.ft-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .25s cubic-bezier(.3, 0, .2, 1); }
+@media (hover: hover) { .ft-nav a:hover::after { transform: scaleX(1); transform-origin: left; } }
+.ft-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.ft-nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+.ft-head { position: relative; z-index: 1; }
+.ft-head h1 { display: flex; flex-direction: column; font-family: Inter, "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: clamp(3rem, 10vw, 15rem); line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
+.ft-head h1 span { display: block; align-self: flex-start; white-space: nowrap; }
+.ft-head h1 span:nth-child(2) { align-self: flex-end; }
+.ft-head h1 span:nth-child(3) { align-self: center; }
+
+/* the ink: one canvas over everything in the section; inside the ink a colour video shows and the headline turns white */
+.ft-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+@media (max-width: 1000px) {
+  .ft-links { flex-direction: column; align-items: flex-end; gap: 0; }
+  .ft-head h1 { font-size: 10vw; }
+  .ft-head h1 span { align-self: center !important; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ft-nav a::after { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="ft" data-section="fluid-trail" data-fluid aria-label="水紋工房の紹介">
+    <nav class="ft-nav" aria-label="サイト内の案内">
+      <a class="ft-logo" href="#" aria-label="水紋工房 トップ">Mizumon</a>
+      <ul class="ft-links">
+        <li><a href="#">作品</a></li>
+        <li><a href="#">工房について</a></li>
+        <li><a href="#">お知らせ</a></li>
+        <li><a href="#">体験を予約する</a></li>
+      </ul>
+    </nav>
+    <div class="ft-head">
+      <h1 lang="en" data-fluid-text aria-label="Paper marbled with sumi ink on still water"><span>Paper marbled</span><span>with sumi ink</span><span>on still water</span></h1>
+    </div>
+  </section>
+</main>
+<script type="module">
+  // The headline is plain HTML and paints first. fluid.js (the WebGL2 solver, 28.0 KB) is read only after the
+  // page's load event; without it (no WebGL2, no float render targets, reduced motion) the page is the same
+  // headline on the same white.
+  const go = async () => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        const { startFluid } = await import('./fluid.js');
+        startFluid(document.querySelector('[data-fluid]'));
+      } catch (e) { console.warn('fluid off:', e.message); }
+    }
+    document.documentElement.classList.add('ready');
+  };
+  const after = () => setTimeout(go, 0);
+  if (document.readyState === 'complete') after(); else addEventListener('load', after, { once: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja" data-ready-marker="html.ready">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TIDE LINE — 夜明けのサーフスクール</title>
+  <meta name="description" content="日の出前の 90 分だけ開く、少人数のサーフスクール。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <span class="loader__count">0</span>
+    <span class="loader__bar"></span>
+  </div>
+
+  <header class="nav" data-section="nav">
+    <a class="nav__logo" href="#top" aria-label="TIDE LINE ホーム">
+      <svg class="logo" viewBox="0 0 120 24" width="120" height="24" aria-hidden="true">
+        <path d="M0 14 C10 4 20 4 30 14 S50 24 60 14 S80 4 90 14 S110 24 120 14" fill="none" stroke="currentColor" stroke-width="3" />
+        <circle cx="60" cy="6" r="4" fill="currentColor" />
+      </svg>
+    </a>
+    <nav class="nav__menu">
+      <a href="#lessons">Lessons</a>
+      <a href="#voice">Voice</a>
+      <a class="nav__cta" href="#book">Book</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" data-section="hero">
+      <video class="hero__video" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline width="1280" height="720"></video>
+      <p class="hero__eyebrow">Dawn surf school — Shonan</p>
+      <h1 class="hero__title" aria-label="TIDE LINE">
+        <span class="hero__line"><span class="ch">T</span><span class="ch">I</span><span class="ch">D</span><span class="ch">E</span></span>
+        <span class="hero__line"><span class="ch">L</span><span class="ch">I</span><span class="ch">N</span><span class="ch">E</span></span>
+      </h1>
+      <p class="hero__lead">日の出前の 90 分だけ開く、6 人までのサーフスクール。</p>
+      <img class="hero__board" src="assets/board.png" alt="" width="600" height="180" />
+    </section>
+
+    <section class="lessons" id="lessons" data-section="lessons">
+      <div class="lessons__sticky">
+        <h2 class="lessons__title">4 lessons, one tide</h2>
+        <div class="lessons__track">
+          <article class="card"><img src="assets/lesson-1.jpg" alt="波打ち際のレッスン" width="960" height="1200" loading="lazy" /><h3>01 First Light</h3><p>4:50 集合。砂浜で 20 分。</p></article>
+          <article class="card"><img src="assets/lesson-2.jpg" alt="パドリングの練習" width="960" height="1200" loading="lazy" /><h3>02 Paddle</h3><p>腰の深さで 30 分。</p></article>
+          <article class="card"><img src="assets/lesson-3.jpg" alt="テイクオフの瞬間" width="960" height="1200" loading="lazy" /><h3>03 Take Off</h3><p>1 人 8 本まで。</p></article>
+          <article class="card"><img src="assets/lesson-4.jpg" alt="朝日の中の休憩" width="960" height="1200" loading="lazy" /><h3>04 Coffee</h3><p>6:20 解散。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="voice" id="voice" data-section="quote">
+      <blockquote class="voice__quote">
+        <p>波は毎朝ちがう。だから 6 人で、同じ 1 本を見る。</p>
+        <cite>— Head coach, Mio</cite>
+      </blockquote>
+    </section>
+
+    <section class="partners" data-section="partners">
+      <h2 class="partners__title">Supported by</h2>
+      <div class="partners__marquee">
+        <ul class="partners__row">
+          <li>Kaigan Coffee</li><li>Nami Wax</li><li>Shonan Board Works</li><li>Asa Radio</li>
+          <li aria-hidden="true">Kaigan Coffee</li><li aria-hidden="true">Nami Wax</li><li aria-hidden="true">Shonan Board Works</li><li aria-hidden="true">Asa Radio</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="book" data-section="closing">
+    <h2 class="closing__title">Book a dawn session</h2>
+    <p class="closing__meta">土日 4:50–6:20 / 1 回 ¥6,600 / 道具込み</p>
+    <a class="closing__cta" href="mailto:hello@example.com">予約する</a>
+    <small class="closing__note">© TIDE LINE</small>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

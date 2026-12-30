@@ -1,0 +1,15 @@
+{
+  "name": "ugoki-pro",
+  "description": "Ugoki Pro のスキル集。日本語で読みやすい、動きのある Web ページを Claude と作る。",
+  "owner": { "name": "Ugoki Pro", "url": "https://ugoki.pro" },
+  "plugins": [
+    {
+      "name": "ugoki-pro",
+      "source": "./plugins/ugoki-pro",
+      "description": "動く見本のコードから LP を作る、今のサイトに動きを足す、日本語の文字組みを整える。スキル 3 つと作品 7 本（動くコード・再現プロンプト・変えてよい所の一覧つき）。",
+      "author": { "name": "Ugoki Pro" },
+      "homepage": "https://ugoki.pro/?utm_source=github&utm_medium=skill&utm_campaign=ugoki-pro-skills",
+      "category": "design"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja" data-ready-marker="html.ready">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>やまぶき蜂蜜舎 — 五月のアカシア蜜</title>
+  <meta name="description" content="伊那谷の斜面で、アカシアが咲く十日間だけ採る非加熱の生はちみつ。" />
+  <meta name="theme-color" content="#c7a059" />
+  <!-- 液体のメニューは Codrops「Gooey Sticky Menu」（MIT、LICENSE-codrops.txt）のコード。写真は Unsplash（credits は meta.json） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
+  <link rel="preload" href="fonts/HostGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/hero.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+  <link rel="stylesheet" href="css/honey.css" />
+  <link rel="stylesheet" href="css/button-b03.css" />
+  <link rel="stylesheet" href="css/yamabuki.css" />
+</head>
+
+<body class="loading" data-material="honey">
+  <nav class="menu" aria-label="やまぶき蜂蜜舎">
+    <a class="menu__link" href="#honey">はちみつ</a>
+    <a class="menu__link" href="#origin">巣箱</a>
+    <a class="menu__link" href="#taste">味わい</a>
+    <a class="menu__link" href="#order">ご注文</a>
+  </nav>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <canvas class="goo" aria-hidden="true"></canvas>
+      <main>
+        <section class="hero" id="honey" data-section="hero">
+          <div class="hero__picture goo-picture" data-parallax data-focus-x="0.52" style="--focus-x: 52%">
+            <img src="assets/hero.webp" width="1376" height="768" alt="木のハニーディッパーから、瓶の中へ細く垂れるはちみつ" />
+          </div>
+
+          <header class="topbar">
+            <a class="brand" href="#honey" aria-label="やまぶき蜂蜜舎 トップ">
+              <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M16 9.5c2.6 3.4 4 6 4 8a4 4 0 0 1-8 0c0-2 1.4-4.6 4-8Z" fill="currentColor" />
+              </svg>
+              <span class="brand__name">やまぶき蜂蜜舎</span>
+              
+            </a>
+          </header>
+
+          <div class="hero__info">
+            <h1 class="hero__name" data-drip lang="en">Acacia<br />Honey</h1>
+            <p class="hero__about">五月の十日間だけ採る、<br />伊那谷の生はちみつ · 250 g</p>
+            <div class="hero__buy">
+              <p class="hero__price">¥2,600</p>
+              <button class="btn-b03" type="button" data-liquid="36">カートに入れる</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="statement" aria-label="はちみつのこと">
+          <p class="statement__text">巣箱を置いているのは、標高八百メートルの南向きの斜面です。アカシアが咲くのは五月の終わりのおよそ十日間で、そのあいだに溜まった蜜だけを搾ります。熱は通さず、目の粗い布で一度こしてから瓶に詰めます。</p>
+          <dl class="facts">
+            <div class="fact">
+              <dt>採蜜</dt>
+              <dd>五月下旬、年に一度</dd>
+            </div>
+            <div class="fact">
+              <dt>花</dt>
+              <dd>アカシア（ニセアカシア）</dd>
+            </div>
+            <div class="fact">
+              <dt>つくり</dt>
+              <dd>非加熱、こすのは一度だけ</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="chapter" id="origin">
+          <header class="chapter__head">
+            <span class="chapter__num">01</span>
+            <h2 class="chapter__title">Origin</h2>
+            <span class="chapter__count">伊那谷の南向きの斜面</span>
+          </header>
+          <div class="looks">
+            <figure class="look look--c">
+              <div class="look__img goo-picture"><img src="assets/hillside.webp" width="1100" height="614" alt="霧の残る山を背に、花の咲く草地が広がる斜面" /><span class="deco deco--comb" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 120 112"><path d="M34 12L49.6 21.0L49.6 39.0L34 48L18.4 39.0L18.4 21.0Z" fill="#f5b301" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><path d="M65.2 12L80.8 21.0L80.8 39.0L65.2 48L49.6 39.0L49.6 21.0Z" fill="#ffe6a3" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><path d="M49.6 39L65.2 48.0L65.2 66.0L49.6 75L34.0 66.0L34.0 48.0Z" fill="#f5b301" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><path d="M80.8 39L96.4 48.0L96.4 66.0L80.8 75L65.2 66.0L65.2 48.0Z" fill="none" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><path d="M96.4 12L112.0 21.0L112.0 39.0L96.4 48L80.8 39.0L80.8 21.0Z" fill="#f5b301" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><path d="M18.4 39L34.0 48.0L34.0 66.0L18.4 75L2.8 66.0L2.8 48.0Z" fill="none" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 22 q4 -4 9 -3" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M45 49 q4 -4 9 -3" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="deco-drop" d="M49.6 75 C 49.6 82, 44 88, 44 93 a5.6 5.6 0 0 0 11.2 0 C 55.2 88, 49.6 82, 49.6 75Z" fill="#f5b301" stroke="#24190b" stroke-width="2.2"/></svg></span></span></div>
+              <figcaption class="look__caption">五月の朝、谷に霧が残る斜面</figcaption>
+            </figure>
+            <figure class="look look--l">
+              <div class="look__img goo-picture"><img src="assets/hives.webp" width="1100" height="614" alt="林の縁の草地に並ぶ木の巣箱" /><span class="deco deco--path" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 170 110"><path d="M8 96C30 96 40 70 34 52S12 34 26 22 64 22 66 46 54 84 88 80 118 40 150 24" stroke="#24190b" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/><path d="M156 8L166.4 14.0L166.4 26.0L156 32L145.6 26.0L145.6 14.0Z" fill="#f5b301" stroke="#24190b" stroke-width="2.2"/></svg></span></span></div>
+              <figcaption class="look__caption">巣箱は四十。四月の終わりに斜面へ運びます</figcaption>
+            </figure>
+            <figure class="look look--pr">
+              <div class="look__img goo-picture"><img src="assets/flowers.webp" width="1100" height="614" alt="房になって垂れるニセアカシアの白い花" /><span class="deco deco--sprig" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 160 150"><path d="M154 8C128 30 106 50 86 72S48 114 24 140" stroke="#5b6b2f" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="128" cy="30" rx="9" ry="4.2" transform="rotate(-20 128 30)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><ellipse cx="136" cy="44" rx="9" ry="4.2" transform="rotate(30 136 44)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><ellipse cx="110" cy="44" rx="9" ry="4.2" transform="rotate(-30 110 44)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><ellipse cx="118" cy="58" rx="9" ry="4.2" transform="rotate(24 118 58)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><ellipse cx="92" cy="60" rx="9" ry="4.2" transform="rotate(-34 92 60)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><ellipse cx="100" cy="74" rx="9" ry="4.2" transform="rotate(20 100 74)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><ellipse cx="74" cy="78" rx="9" ry="4.2" transform="rotate(-38 74 78)" fill="#93a64c" stroke="#24190b" stroke-width="1.8"/><path d="M60 92c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M64 101c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M60 110c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M64 119c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M60 128c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M38 110c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M42 119c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M38 128c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M42 137c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 80c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M86 89c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/><path d="M82 98c-5 0-7 6-3 8 4 2 9-1 8-5-1-3-3-3-5-3Z" fill="#fffaf0" stroke="#24190b" stroke-width="1.6" stroke-linejoin="round"/></svg></span></span></div>
+              <figcaption class="look__caption">ニセアカシアの花。咲くのは十日ほど</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="taste">
+          <header class="chapter__head">
+            <span class="chapter__num">02</span>
+            <h2 class="chapter__title">Taste</h2>
+            <span class="chapter__count">蔵で書きとめた味のメモ</span>
+          </header>
+          <dl class="facts facts--notes">
+            <div class="fact">
+              <dt>色</dt>
+              <dd>淡い麦わら色。冬でも固まりにくく、透きとおったまま</dd>
+            </div>
+            <div class="fact">
+              <dt>味</dt>
+              <dd>すっきりした甘さのあとに、花の香りが少し残る</dd>
+            </div>
+            <div class="fact">
+              <dt>合わせる</dt>
+              <dd>フレッシュチーズ、焼きたてのパン、ほうじ茶</dd>
+            </div>
+          </dl>
+          <div class="looks">
+            <div class="look-pair">
+              <figure class="look">
+                <div class="look__img goo-picture"><img src="assets/pour.webp" width="1100" height="614" alt="ハニーディッパーから瓶へ落ちる金色のはちみつ" /><span class="deco deco--drip" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 200 92"><defs><linearGradient id="deco-honey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c440"/><stop offset="1" stop-color="#e0940f"/></linearGradient></defs><path d="M0 0H200V10C190 10 184 14 182 26C180 44 176 62 168 64C160 66 156 54 156 40C156 24 150 16 138 15C124 14 122 26 120 36C118 50 112 58 106 56C100 54 100 44 98 30C96 18 88 12 76 13C62 14 62 30 60 48C58 70 52 86 42 86C32 86 30 72 30 56C30 34 24 16 12 12C6 10 2 10 0 10Z" fill="url(#deco-honey)" stroke="#24190b" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 22c4 6 6 16 6 26M150 30c2 4 3 9 3 14" stroke="#fffaf0" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span></span></div>
+                <figcaption class="look__caption">注ぐと、細い糸になってゆっくり落ちる</figcaption>
+              </figure>
+              <figure class="look">
+                <div class="look__img goo-picture"><img src="assets/pairing.webp" width="1100" height="614" alt="木のテーブルに置いたチーズの皿と、小さな器のはちみつ" /><span class="deco deco--dipper" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 210 96"><path d="M74 40H196a8 8 0 0 1 0 16H74Z" fill="#c98a4b" stroke="#24190b" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="44" cy="48" rx="34" ry="27" fill="#dca061" stroke="#24190b" stroke-width="2.4"/><g stroke="#24190b" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M24 26c-5 14-5 30 0 44"/><path d="M38 22c-4 17-4 35 0 52"/><path d="M52 22c4 17 4 35 0 52"/><path d="M66 27c4 14 4 28 0 42"/></g><path d="M12 54C14 70 30 76 44 76S74 70 77 54C70 62 58 66 44 66S18 62 12 54Z" fill="#f5b301" fill-opacity=".9" stroke="#24190b" stroke-width="2.2"/><path class="deco-drop" d="M40 74C40 82 34 86 34 91a6 6 0 0 0 12 0C46 86 40 82 40 74Z" fill="#f5b301" stroke="#24190b" stroke-width="2.2"/><path d="M90 45h70" stroke="#fffaf0" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span></div>
+                <figcaption class="look__caption">チーズの皿に、ひと匙だけ</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="order">
+          <header class="chapter__head">
+            <span class="chapter__num">03</span>
+            <h2 class="chapter__title">Order</h2>
+            <span class="chapter__count">発送は毎週金曜、常温便</span>
+          </header>
+          <div class="looks">
+            <div class="jars">
+              <figure class="look jar">
+                <div class="look__img goo-picture"><img src="assets/jar-small.webp" width="1024" height="762" alt="木の台に置いた、はちみつの小瓶" /><span class="deco deco--badge" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 120 120"><path d="M60 6L106.8 33.0L106.8 87.0L60 114L13.2 87.0L13.2 33.0Z" fill="#24190b"/><path d="M60 15L99.0 37.5L99.0 82.5L60 105L21.0 82.5L21.0 37.5Z" fill="none" stroke="#f5c451" stroke-width="1.8" stroke-dasharray="4 4"/><text x="60" y="58" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700" font-size="21" fill="#f5c451">非加熱</text><text x="60" y="78" text-anchor="middle" font-family="Host Grotesk, sans-serif" font-weight="600" font-size="11" letter-spacing="2.4" fill="#fffaf0">RAW HONEY</text></svg></span></span></div>
+                <figcaption class="jar__info">
+                  <span class="jar__name">小瓶 · 250 g<br /><span class="jar__price">¥2,600</span></span>
+                  <button class="buy" type="button">カートに入れる</button>
+                </figcaption>
+              </figure>
+              <figure class="look jar">
+                <div class="look__img goo-picture"><img src="assets/jar-large.webp" width="1024" height="762" alt="白い板の上の、木のさじを添えたはちみつの瓶" /><span class="deco deco--stamp" aria-hidden="true"><span class="deco__art"><svg viewBox="0 0 140 140"><defs><path id="deco-ring" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><circle cx="70" cy="70" r="66" fill="#f5b301" stroke="#24190b" stroke-width="2.4"/><circle cx="70" cy="70" r="38" fill="none" stroke="#24190b" stroke-width="1.6"/><g class="deco-spin"><text font-family="Host Grotesk, sans-serif" font-weight="600" font-size="11.5" letter-spacing="2.2" fill="#24190b"><textPath href="#deco-ring">ACACIA HONEY · INA VALLEY · 2026 · YAMABUKI ·</textPath></text></g><text x="70" y="76" text-anchor="middle" font-family="Host Grotesk, sans-serif" font-weight="600" font-size="22" fill="#24190b">500g</text></svg></span></span></div>
+                <figcaption class="jar__info">
+                  <span class="jar__name">大瓶 · 500 g<br /><span class="jar__price">¥4,800</span></span>
+                  <button class="buy" type="button">カートに入れる</button>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <footer class="end">
+          <p class="end__name">やまぶき蜂蜜舎</p>
+          <p>伊那谷の斜面で、年に数百瓶だけつくるはちみつ</p>
+          <a href="#honey" class="end__top">ページの上へ</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- The bee that follows the cursor (js/bee.js). Its drawing is the library's own bee from T-020 bee-scroll-path. -->
+  <div class="bee" aria-hidden="true" hidden>
+    <div class="bee__shadow"></div>
+    <div class="bee__body">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="yb-bee-clip"><ellipse cx="66" cy="68" rx="30" ry="22"/></clipPath></defs>
+          <g class="bee-bob">
+            <path class="bee-wing back" d="M70 50 C 62 26, 84 14, 92 26 C 98 36, 86 48, 70 50 Z" fill="#fffbea" fill-opacity=".8" stroke="#1c1606" stroke-width="2.2" stroke-linejoin="round"/>
+            <g stroke="#1c1606" stroke-width="2.4" stroke-linecap="round" fill="none">
+              <path d="M54 88 l-3 9"/><path d="M66 90 l0 9"/><path d="M78 88 l3 8"/>
+            </g>
+            <path d="M95 64 L108 70 L95 75 Z" fill="#1c1606"/>
+            <ellipse cx="66" cy="68" rx="30" ry="22" fill="#f5b301"/>
+            <g clip-path="url(#yb-bee-clip)" fill="#1c1606">
+              <rect x="56" y="40" width="9" height="60" transform="rotate(8 60 68)"/>
+              <rect x="74" y="40" width="9" height="60" transform="rotate(8 78 68)"/>
+              <rect x="90" y="40" width="12" height="60" transform="rotate(8 96 68)"/>
+            </g>
+            <ellipse cx="66" cy="68" rx="30" ry="22" fill="none" stroke="#1c1606" stroke-width="2.6"/>
+            <ellipse cx="58" cy="61" rx="9" ry="4" fill="#fff" fill-opacity=".45"/>
+            <circle cx="34" cy="62" r="16" fill="#2a2110" stroke="#1c1606" stroke-width="2.6"/>
+            <circle cx="28" cy="58" r="5.5" fill="#fff"/><circle cx="27" cy="58.5" r="2.6" fill="#1c1606"/>
+            <path d="M26 70 q4 3 8 0" stroke="#f5b301" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <g stroke="#1c1606" stroke-width="2.4" stroke-linecap="round" fill="none">
+              <path d="M30 47 C 26 38, 20 34, 14 34"/><path d="M38 47 C 38 37, 34 30, 28 27"/>
+            </g>
+            <circle cx="14" cy="34" r="3" fill="#1c1606"/><circle cx="28" cy="27" r="3" fill="#1c1606"/>
+            <path class="bee-wing" d="M60 48 C 46 28, 60 10, 72 18 C 82 26, 76 44, 60 48 Z" fill="#fffbea" fill-opacity=".9" stroke="#1c1606" stroke-width="2.4" stroke-linejoin="round"/>
+          </g>
+        </svg>
+    </div>
+  </div>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script src="js/ScrollSmoother.min.js"></script>
+  <script src="js/SplitText.min.js"></script>
+  <script type="module" src="js/index.js"></script>
+  <script type="module" src="js/yamabuki.js"></script>
+  <script type="module" src="js/bee.js"></script>
+</body>
+
+</html>

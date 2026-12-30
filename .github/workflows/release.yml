@@ -1,0 +1,26 @@
+# v0.1.0 のようなタグを push すると、スキルごとの zip を付けた Release を作る
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/validate.mjs
+      - name: タグと plugin.json の版をそろえる
+        run: test "v$(jq -r .version plugins/ugoki-pro/.claude-plugin/plugin.json)" = "$GITHUB_REF_NAME"
+      - name: スキルごとに zip を作る
+        run: |
+          mkdir dist
+          for skill in plugins/ugoki-pro/skills/*/; do
+            name=$(basename "$skill")
+            cp LICENSE THIRD-PARTY.md "$skill"
+            (cd plugins/ugoki-pro/skills && zip -qr "$GITHUB_WORKSPACE/dist/$name.zip" "$name")
+          done
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,49 @@
+/*
+  Button Kit B01–B24 — 1 ブロック = 1 ボタン。使うブロックだけをコピーする。
+  どのブロックも次の 6 つの変数を読む（置き先の :root やセクションに書けば色が移る）。書かなければ () の中の既定。
+    --btn-bg      主の色（塗り・枠・文字の色）          ink と 4.5:1 以上
+    --btn-ink     塗りの上の文字の色                    bg・accent と 4.5:1 以上
+    --btn-accent  強調の色（グラデーション、光、輪）     ink と 4.5:1 以上
+    --btn-radius  角の丸み
+    --btn-pad     内側の余白（上下 左右）
+    --btn-font    書体
+  決まり：高さ 44px 以上、反応の動きは 150〜300ms、:focus-visible は 3px の輪、prefers-reduced-motion で動きを止める。
+  ガラス（B01〜B04）だけは写真や動画の上に置く。--btn-glass-tint / --btn-glass-ink で明暗を切り替える。
+  © Ugoki Pro Button Kit（自作）。
+*/
+/* ==== B03 リキッドガラス・ティント / Liquid Glass Tint ==== */
+.btn-b03 {
+  --lx: 30%; --ly: 0%;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 52px; padding: var(--btn-pad, 0 1.9em);
+  border: 0; border-radius: var(--btn-radius, 999px);
+  background: color-mix(in srgb, var(--btn-accent, #4338ca) 66%, transparent);
+  color: var(--btn-ink, #fff);
+  font: 600 1.0625rem/1.2 var(--btn-font, inherit); letter-spacing: .02em;
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6) brightness(.9);
+  backdrop-filter: blur(14px) saturate(1.6) brightness(.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 0 0 1px rgba(255, 255, 255, .2),
+    0 12px 30px -8px color-mix(in srgb, var(--btn-accent, #4338ca) 70%, transparent);
+  transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1), box-shadow 200ms ease-out, background-color 200ms;
+}
+.btn-b03.is-refract { -webkit-backdrop-filter: none; backdrop-filter: blur(2px) var(--lg-filter) saturate(1.6) brightness(.9); }
+.btn-b03::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; padding: 6px;
+  background: radial-gradient(130px circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 62%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: .55; transition: opacity 200ms;
+}
+.btn-b03::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .05) 34%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, .45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) { .btn-b03:hover::before { opacity: .9; } .btn-b03:hover { background: color-mix(in srgb, var(--btn-accent, #4338ca) 74%, transparent); } }
+.btn-b03:active { transform: scale(.96) translateY(1px); transition-duration: 150ms; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.btn-b03:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(4, 14, 28, .55); }
+.btn-b03:disabled, .btn-b03[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+@media (prefers-reduced-motion: reduce) { .btn-b03, .btn-b03::before { transition: none; } .btn-b03:active { transform: none; } }

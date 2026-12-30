@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ja" data-ready-marker="html.ready">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>うきぐもFM — Text Character Animations</title>
+<meta name="description" content="坂の町のコミュニティ放送局うきぐもFMの一日を、一文字ずつ現れる 19 の動きで書いた見本帳。">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="tc-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400&family=Plus+Jakarta+Sans:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Layout numbers from Codrops TextCharacterAnimations (MIT) css/base.css: 15px root, 12 columns from 53em,
+   30px margin and gutter, small text 20px / 1.3, big text clamp(44px, 8vw, 128px) / 1, line 12% white. */
+:root {
+  font-size: 93.75%;
+  --color-bg: #0b0b0b;
+  --color-text: rgb(255 255 255 / 50%);
+  --color-strong: rgb(255 255 255 / 88%);
+  --color-guess: rgb(255 255 255 / 40%);
+  --color-accent: #ee4b2b;
+  --color-line: rgb(255 255 255 / 12%);
+  --color-link: rgb(255 255 255 / 70%);
+  --color-link-hover: #fff;
+  --color-person-1: #ff5d8f;
+  --color-person-2: #4aa3ff;
+  --color-person-3: #ffb020;
+  --font: 'Plus Jakarta Sans', 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-display: 'Host Grotesk', 'Plus Jakarta Sans', 'Zen Kaku Gothic New', sans-serif;
+  --margin: 15px;
+  --gutter: 15px;
+  --bg-layers: radial-gradient(ellipse at 50% 0%, rgb(200 204 212 / 17%) 0%, rgb(200 204 212 / 5%) 35%, transparent 60%),
+    radial-gradient(ellipse at 10% 100%, rgb(160 170 185 / 6%) 0%, transparent 50%);
+  --grain-opacity: 0.3;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--color-bg); }
+body {
+  margin: 0;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-family: var(--font);
+  font-size: 0.8667rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* the ground: a silver light from the top centre, a faint shade low on the left, and a fine grain */
+body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background-image: var(--bg-layers); background-repeat: no-repeat; }
+body::after {
+  opacity: var(--grain-opacity);
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYnIGhlaWdodD0nMjU2Jz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjg1JyBudW1PY3RhdmVzPScxJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAgMSAwIDAgMCA3IC00LjInLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=") repeat;
+  background-size: 256px;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+main { padding: 0 var(--margin); overflow-x: clip; }
+
+/* one section per effect: its number, its name and what it does, then the small text and the big text */
+.tc {
+  display: grid;
+  grid-template-columns: 100%;
+  column-gap: var(--gutter);
+  align-content: start;
+  row-gap: clamp(56px, 11vh, 110px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 18px 0 clamp(80px, 14vh, 150px);
+  border-top: 1px solid var(--color-line);
+}
+.tc:first-of-type { border-top: 0; }
+.tc:last-of-type { min-height: 0; }
+
+.tc__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'num replay' 'name name';
+  column-gap: var(--gutter);
+  row-gap: 10px;
+  align-items: start;
+}
+.tc__num {
+  grid-area: num;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 5.2vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+.tc__name { grid-area: name; }
+.tc__title { margin: 0; font: inherit; font-size: 1rem; font-weight: 500; color: var(--color-strong); }
+.tc__desc { margin: 4px 0 0; max-width: 34em; }
+.tc__lang { color: var(--color-link); }
+
+/* Replay: an underline that wipes away, and the label turns white */
+.tc__replay {
+  grid-area: replay;
+  justify-self: end;
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-link);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tc__replay::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transition: transform 0.3s;
+}
+@media (hover: hover) {
+  .tc__replay:hover { color: var(--color-link-hover); }
+  .tc__replay:hover::before { transform: scaleX(0); transform-origin: 100% 50%; }
+  /* the texts replay on a click too: over them, the Replay button lights as it does on its own hover */
+  .tc:has(.tc__text:hover) .tc__replay { color: var(--color-link-hover); }
+  .tc:has(.tc__text:hover) .tc__replay::before { transform: scaleX(0); transform-origin: 100% 50%; }
+}
+.tc__replay:focus-visible { color: var(--color-link-hover); outline: 2px solid var(--color-link-hover); outline-offset: 3px; }
+.tc__replay:focus-visible::before { transform: scaleX(0); }
+
+.tc__text {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--color-strong);
+  cursor: pointer;
+}
+.tc__text p { margin: 0; }
+.tc__text.tc__text--big {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.9333rem, 8vw, 8.5333rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.tc__text.tc__text--big:has([data-line] + [data-line]) { line-height: 0.88; }
+
+/* hidden until the effect has split the lines, so no text flashes first */
+.js [data-line]:not(.is-ready) { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-line]:not(.is-ready) { visibility: visible; }
+  .tc__replay { display: none; }
+  .tc__text { cursor: auto; }
+}
+
+@media screen and (min-width: 53em) {
+  :root { --margin: 30px; --gutter: 30px; }
+  .tc { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tc__head { grid-column: 1 / -1; grid-template-columns: subgrid; grid-template-areas: none; align-items: end; }
+  .tc__num { grid-column: 1 / 3; }
+  .tc__name { grid-column: 3 / 10; }
+  .tc__replay { grid-column: 12; align-self: end; }
+  .tc__text { grid-column: 3 / 12; }
+  .tc__text:not(.tc__text--big) { font-size: 1.3333rem; }
+  .tc__text.tc__text--big { grid-column: 3 / -1; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1 class="visually-hidden">うきぐもFM の一日：一文字ずつ現れる文字の動き 19 種</h1>
+
+<section class="tc" id="tc-01" data-section="tc-01" data-tc="01-cursor-scramble" aria-labelledby="tc-01-title">
+  <header class="tc__head">
+    <p class="tc__num">No.01</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-01-title" lang="en">Cursor Scramble</h2>
+      <p class="tc__desc">四角いカーソルが一行ずつ打ち込む。カーソルの先を薄いでたらめな文字が走り、通ったあとの文字が明るくなる。元の着想は SQNCR（halfof8）のヘルプ画面。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-01-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>05:30、局の鍵を開ける。</p>
+    <p data-line>機材の電源を順に入れて、</p>
+    <p data-line>スタジオの窓を少しだけ開ける。</p>
+    <p data-line>坂の下から、新聞配達のバイクの音。</p>
+    <p data-line>今日の一曲目は、もう決めてある。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>ON AIR</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-02" data-section="tc-02" data-tc="02-proofread" aria-labelledby="tc-02-title">
+  <header class="tc__head">
+    <p class="tc__num">No.02</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-02-title" lang="en">Proofread</h2>
+      <p class="tc__desc">打ち間違いを含んだまま速く書き、カーソルが戻って一つずつ直す。入れ替わった字は場所を交換し、抜けた字は割り込み、重なった字は片方に吸い込まれる。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-02-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>06:10、朝の原稿に目を通す。</p>
+    <p data-line>天気、道路の工事、図書館の休館日。</p>
+    <p data-line>読み間違えそうな地名には、</p>
+    <p data-line>鉛筆でふりがなを振っておく。</p>
+    <p data-line>声に出して、もう一度だけ読む。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>FIRST DRAFT</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-03" data-section="tc-03" data-tc="03-telegram" aria-labelledby="tc-03-title">
+  <header class="tc__head">
+    <p class="tc__num">No.03</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-03-title" lang="en">Telegram</h2>
+      <p class="tc__desc">中身の言葉だけが電報のように詰まって先に出る。そのあと助詞や小さな言葉がすき間に入り、句読点が最後に落ちる。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-03-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>07:00、<wbr>朝<wbr>の<wbr>番組<wbr>が<wbr>始まる。</p>
+    <p data-line>今日<wbr>の<wbr>天気<wbr>は<wbr>晴れ、<wbr>午後<wbr>から<wbr>風<wbr>が<wbr>強い。</p>
+    <p data-line>坂<wbr>の<wbr>上<wbr>の<wbr>中学校<wbr>は<wbr>遠足<wbr>で、</p>
+    <p data-line>バス<wbr>は<wbr>八時<wbr>に<wbr>出る<wbr>そう<wbr>だ。</p>
+    <p data-line>お弁当<wbr>の<wbr>日<wbr>に<wbr>雨<wbr>が<wbr>降らない<wbr>と<wbr>いい。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>WIND BY NOON</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-04" data-section="tc-04" data-tc="04-loupe" aria-labelledby="tc-04-title">
+  <header class="tc__head">
+    <p class="tc__num">No.04</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-04-title" lang="en">Loupe</h2>
+      <p class="tc__desc">見えないレンズが行をなぞる。レンズの中の文字は大きく膨らんで色がつき、通り過ぎると元の大きさと色に戻る。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-04-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>08:30、商店街の今日のお知らせ。</p>
+    <p data-line>八百屋さんに、新玉ねぎが入りました。</p>
+    <p data-line>パン屋さんは、十時から焼きたて。</p>
+    <p data-line>金物屋さんは、改装のため</p>
+    <p data-line>今週いっぱいお休みです。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>SHOP NEWS</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-05" data-section="tc-05" data-tc="05-overtype" aria-labelledby="tc-05-title">
+  <header class="tc__head">
+    <p class="tc__num">No.05</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-05-title" lang="en">Overtype</h2>
+      <p class="tc__desc">上書きモードで、前の文の上に新しい文を打つ。カーソルが通った古い文字は、傾きながら下へ落ちて消える。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-05-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line data-from="08:30、商店街の今日のお知らせ。">12:00、お昼のリクエストの時間。</p>
+    <p data-line data-from="八百屋さんに、新玉ねぎが入りました。">はがきが二枚、メールが十一通。</p>
+    <p data-line data-from="パン屋さんは、十時から焼きたて。">いちばん多かったのは、</p>
+    <p data-line data-from="金物屋さんは、改装のため">去年の夏祭りで流れた曲。</p>
+    <p data-line data-from="今週いっぱいお休みです。">三年続けて、同じ曲が一位です。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line data-from="SHOP NEWS">LUNCH HOUR</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-06" data-section="tc-06" data-tc="06-autocomplete" aria-labelledby="tc-06-title">
+  <header class="tc__head">
+    <p class="tc__num">No.06</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-06-title" lang="en">Autocomplete</h2>
+      <p class="tc__desc">予測入力のように、薄い候補の言葉が先に出て、打つたびに変わる。候補が合うと、その語の残りが一気に埋まる。<span class="tc__lang">英語の辞書で候補を出すので、文は英語。</span></p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-06-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block lang="en">
+    <p data-line>13:30. A listener writes in about her garden,</p>
+    <p data-line>the tomatoes she grew from seed this year,</p>
+    <p data-line>and asks for a song for her mother,</p>
+    <p data-line>who taught her how to grow them.</p>
+    <p data-line>We play it right after the news.</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>NEXT SONG</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-07" data-section="tc-07" data-tc="07-multi-cursor" aria-labelledby="tc-07-title">
+  <header class="tc__head">
+    <p class="tc__num">No.07</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-07-title" lang="en">Multi-cursor</h2>
+      <p class="tc__desc">語の頭すべてに順にカーソルが立ち、同じキー入力で全部のカーソルが同時に、それぞれの語を打つ。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-07-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>14:00、<wbr>夏祭りの<wbr>打ち合わせ。</p>
+    <p data-line>スタジオに<wbr>五人が<wbr>集まって、</p>
+    <p data-line>みんな<wbr>同時に<wbr>話しはじめる。</p>
+    <p data-line>提灯の<wbr>数、<wbr>雨の<wbr>日の<wbr>場所、</p>
+    <p data-line>かき氷の<wbr>値段は、<wbr>去年と<wbr>同じ。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>FIVE VOICES</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-08" data-section="tc-08" data-tc="08-swipe" aria-labelledby="tc-08-title">
+  <header class="tc__head">
+    <p class="tc__num">No.08</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-08-title" lang="en">Swipe</h2>
+      <p class="tc__desc">スマートフォンのなぞり入力のように、一語を一筆で書く。軌跡は各文字のキーの段の高さで上下し、指を離すと語がはっきり出る。<span class="tc__lang">英字キーボードの段を使うので、文は英語。</span></p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-08-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block lang="en">
+    <p data-line>15:10. A message comes in from the hill road:</p>
+    <p data-line>a tree is down across both lanes,</p>
+    <p data-line>please tell the school bus to go round</p>
+    <p data-line>by the river and the old bridge.</p>
+    <p data-line>We read it out before the next song.</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>GO ROUND</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-09" data-section="tc-09" data-tc="09-t9" aria-labelledby="tc-09-title">
+  <header class="tc__head">
+    <p class="tc__num">No.09</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-09-title" lang="en">T9</h2>
+      <p class="tc__desc">数字キーの携帯電話の予測入力。打っている語は白黒反転で出て、キーを押すたびにいちばんありそうな語に変わり、違えば次の候補へ送る。<span class="tc__lang">英字の数字キー配列を使うので、文は英語。</span></p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-09-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block lang="en">
+    <p data-line>16:20. Mr Oda sends his usual text</p>
+    <p data-line>from his old phone with number keys:</p>
+    <p data-line>home soon, rice is on, the cat is fed.</p>
+    <p data-line>He means it for his wife.</p>
+    <p data-line>It comes to the station again.</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>RICE IS ON</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-10" data-section="tc-10" data-tc="10-find-all" aria-labelledby="tc-10-title">
+  <header class="tc__head">
+    <p class="tc__num">No.10</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-10-title" lang="en">Find All</h2>
+      <p class="tc__desc">検索の「すべて一致」のように、同じ文字のある場所が一度に光る。多く出てくる文字から順に、だんだん速く埋まっていく。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-10-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>17:00、落とし物のお知らせです。</p>
+    <p data-line>青い傘が一本、図書館の前に。</p>
+    <p data-line>鍵が一つ、赤い鈴がついています。</p>
+    <p data-line>黒い手袋が片方、バス停のベンチに。</p>
+    <p data-line>お心当たりの方は、局までどうぞ。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>LOST AND FOUND</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-11" data-section="tc-11" data-tc="11-collaborators" aria-labelledby="tc-11-title">
+  <header class="tc__head">
+    <p class="tc__num">No.11</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-11-title" lang="en">Collaborators</h2>
+      <p class="tc__desc">共同編集のように、三人がそれぞれの色のカーソルで同時に別の行を書く。書いたばかりの字は書いた人の色で、少しして文字の色に戻る。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-11-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>18:00、夕方の番組の台本を、</p>
+    <p data-line>三人で一つのファイルに書く。</p>
+    <p data-line>天気はわたし、交通情報は佐伯さん、</p>
+    <p data-line>お便りの紹介は局長が書く。</p>
+    <p data-line>最後の一行は、毎日じゃんけんで決める。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>THREE HANDS</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-12" data-section="tc-12" data-tc="12-live-captions" aria-labelledby="tc-12-title">
+  <header class="tc__head">
+    <p class="tc__num">No.12</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-12-title" lang="en">Live Captions</h2>
+      <p class="tc__desc">テレビの生字幕のように、一、二語ずつまとめて出る。新しい行はいつもいちばん下に書かれ、上の行が一段ずつ繰り上がる。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-12-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>19:00、<wbr>商店街の<wbr>会議を<wbr>中継する。</p>
+    <p data-line>耳の<wbr>聞こえにくい<wbr>人の<wbr>ために、</p>
+    <p data-line>話した<wbr>言葉を、<wbr>そのまま<wbr>字幕に<wbr>する。</p>
+    <p data-line>打つのは、<wbr>隣の<wbr>席の<wbr>学生さん。</p>
+    <p data-line>局の<wbr>誰よりも、<wbr>指が<wbr>速い。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>EVERY WORD</p>
+    <p data-line>ON SCREEN</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-13" data-section="tc-13" data-tc="13-voice-note" aria-labelledby="tc-13-title">
+  <header class="tc__head">
+    <p class="tc__num">No.13</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-13-title" lang="en">Voice Note</h2>
+      <p class="tc__desc">音声メッセージの文字起こしのように、行の先で波形が伸び、数文字遅れて、波形の棒が一本ずつ文字に変わる。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-13-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>20:00、留守番電話を聞きなおす。</p>
+    <p data-line>一件目は、明日の朝市の場所の変更。</p>
+    <p data-line>二件目は、ほとんど風の音だった。</p>
+    <p data-line>三件目は、山の上の小屋から。</p>
+    <p data-line>「星がよく見えます」とだけ。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>VOICE MAIL</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-14" data-section="tc-14" data-tc="14-speed-reader" aria-labelledby="tc-14-title">
+  <header class="tc__head">
+    <p class="tc__num">No.14</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-14-title" lang="en">Speed Reader</h2>
+      <p class="tc__desc">速読アプリのように、語が行の右の一点に一つずつ出る。色のついた一文字をその点にそろえて一瞬止まり、自分の位置へ飛んでいく。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-14-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>21:00、<wbr>明日の<wbr>番組表を<wbr>読み上げる。</p>
+    <p data-line>六時に<wbr>天気、<wbr>七時に<wbr>朝の<wbr>番組、</p>
+    <p data-line>九時から<wbr>商店街の<wbr>お知らせ、</p>
+    <p data-line>お昼は<wbr>リクエストの<wbr>時間。</p>
+    <p data-line>一日の<wbr>流れを、<wbr>三十秒で。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>FAST FORWARD</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-15" data-section="tc-15" data-tc="15-screen-reader" aria-labelledby="tc-15-title">
+  <header class="tc__head">
+    <p class="tc__num">No.15</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-15-title" lang="en">Screen Reader</h2>
+      <p class="tc__desc">読み上げソフトの枠が一語ずつ進む。枠は語の幅に合わせて伸び縮みし、着いた語の文字を左から出していく。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-15-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>21:30、<wbr>局の<wbr>サイトを<wbr>更新する。</p>
+    <p data-line>番組表を<wbr>読み上げソフトで<wbr>確かめると、</p>
+    <p data-line>一語ずつ、<wbr>ゆっくり<wbr>読んでくれる。</p>
+    <p data-line>表の<wbr>見出しが<wbr>抜けているのが</p>
+    <p data-line>音で<wbr>聞くと、<wbr>すぐに<wbr>わかる。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>READ ALOUD</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-16" data-section="tc-16" data-tc="16-filament" aria-labelledby="tc-16-title">
+  <header class="tc__head">
+    <p class="tc__num">No.16</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-16-title" lang="en">Filament</h2>
+      <p class="tc__desc">WebGL。電球のフィラメントのように、文字が暗い赤から橙、白へと熱を帯びて光り、冷めて文字の色に戻る。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-16-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>22:00、夜の番組の時間。</p>
+    <p data-line>スタジオの明かりを半分にして、</p>
+    <p data-line>ON AIR のランプだけを残す。</p>
+    <p data-line>窓の外では、坂の街灯が</p>
+    <p data-line>下から順に灯っていく。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>STREETLIGHTS</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-17" data-section="tc-17" data-tc="17-photocopy" aria-labelledby="tc-17-title">
+  <header class="tc__head">
+    <p class="tc__num">No.17</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-17-title" lang="en">Photocopy</h2>
+      <p class="tc__desc">WebGL。コピーを重ねて太り、欠けた文字が、一段ずつきれいな写しに戻っていく。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-17-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>23:00、古い番組表が出てくる。</p>
+    <p data-line>何度もコピーを重ねた紙で、</p>
+    <p data-line>文字はかすれて、ところどころ欠けている。</p>
+    <p data-line>三十年前の、開局の日のもの。</p>
+    <p data-line>きれいに打ち直して、壁に貼る。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>DAY ONE</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-18" data-section="tc-18" data-tc="18-photon" aria-labelledby="tc-18-title">
+  <header class="tc__head">
+    <p class="tc__num">No.18</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-18-title" lang="en">Photon</h2>
+      <p class="tc__desc">WebGL。暗いところで撮った写真のように、まずノイズの粒が出て、その中から文字が浮かび上がる。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-18-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>00:30、放送を終えて屋上に出る。</p>
+    <p data-line>空の写真を撮ってみたけれど、</p>
+    <p data-line>写ったのは、ざらざらの暗さだけ。</p>
+    <p data-line>それでも、山の小屋に送っておく。</p>
+    <p data-line>少しして、星の写真が一枚届く。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>DARK SKY</p>
+  </div>
+</section>
+
+<section class="tc" id="tc-19" data-section="tc-19" data-tc="19-caustics" aria-labelledby="tc-19-title">
+  <header class="tc__head">
+    <p class="tc__num">No.19</p>
+    <div class="tc__name">
+      <h2 class="tc__title" id="tc-19-title" lang="en">Caustics</h2>
+      <p class="tc__desc">WebGL。水面を通った光のゆらぎとして文字が現れ、水が静まると、くっきりした文字に集まる。</p>
+    </div>
+    <button class="tc__replay" type="button" aria-describedby="tc-19-title">もう一度</button>
+  </header>
+  <div class="tc__text" data-tc-block>
+    <p data-line>02:00、送信所の点検の日。</p>
+    <p data-line>貯水槽をのぞくと、</p>
+    <p data-line>懐中電灯の光が水にゆれて、</p>
+    <p data-line>底に細い光の網ができる。</p>
+    <p data-line>水が静まると、網もほどける。</p>
+  </div>
+  <div class="tc__text tc__text--big" data-tc-block lang="en">
+    <p data-line>STILL WATER</p>
+  </div>
+</section>
+</main>
+<script type="module">
+  // The headings paint first. Each effect's module loads when its section comes within 1.5 screens (main.js).
+  const go = () => import('./main.js').catch((e) => { console.warn('effects off:', e.message); document.documentElement.classList.add('ready'); });
+  if (document.readyState === 'complete') setTimeout(go, 0); else addEventListener('load', () => setTimeout(go, 0), { once: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ugoki-pro": { "type": "http", "url": "https://bqljyvllolrvhywkvhkn.supabase.co/functions/v1/mcp" }
+  }
+}

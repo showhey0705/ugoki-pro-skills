@@ -1,0 +1,8 @@
+{
+  "name": "ugoki-pro",
+  "description": "動く見本のコードから LP を作る、今のサイトに動きを足す、日本語の文字組みを整える。スキル 3 つと作品 7 本（動くコード・再現プロンプト・変えてよい所の一覧つき）。Ugoki Pro の MCP（作品を探す・1 ページ分の構成を提案する）もつながる。",
+  "version": "0.3.0",
+  "author": { "name": "Ugoki Pro", "url": "https://ugoki.pro" },
+  "homepage": "https://ugoki.pro/?utm_source=github&utm_medium=skill&utm_campaign=ugoki-pro-skills",
+  "keywords": ["web design", "landing page", "japanese typography", "日本語", "LP", "motion", "scroll animation", "webgl", "skill"]
+}

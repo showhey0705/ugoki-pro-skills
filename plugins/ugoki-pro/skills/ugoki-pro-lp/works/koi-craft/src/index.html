@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-ready-marker="html.ready">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohaku — identity studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking the first paint (the title shows in the fallback face first) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;600;700&display=swap"></noscript>
+<!-- the Japanese line under the title and the tagline: only their own letters are fetched (text=) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500&display=swap&text=%E3%82%86%E3%82%89%E3%81%97%E3%81%A6%E3%82%82%E3%80%81%E8%8A%AF%E3%81%AF%E3%81%B6%E3%82%8C%E3%81%AA%E3%81%84%E9%95%B7%E3%81%8F%E4%BD%BF%E3%81%88%E4%BA%8B%E6%A5%AD%E3%81%A8%E3%81%AB%E8%82%B2%E3%81%A4%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF%E3%82%92%E3%82%8A%E3%81%BE%E3%81%99" media="print" onload="this.media='all'">
+<style>
+/* Measured on a 1250×924 view: horizontal numbers are /1250 vw, vertical /924 vh. */
+:root { --red: #be0112; --red-edge: #a9000a; --deep: #5e0008; --cream: #f5f0e6; --ink: #222;
+  --io: cubic-bezier(0.65, 0, 0.35, 1);    /* power3.inOut */
+  --out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */ }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--deep); }
+body { overflow: hidden; font-family: Outfit, system-ui, sans-serif; color: var(--cream); }
+
+.hero {
+  position: relative; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 70% 75% at 50% 45%, var(--red) 0%, #b5000f 55%, var(--red-edge) 100%);
+}
+
+/* sparkles: 4-point stars with a soft glow, and small dots */
+.sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.star, .dot { position: absolute; translate: -50% -50%; }
+.star { width: var(--s); aspect-ratio: 1; filter: drop-shadow(0 0 0.8vw rgba(255, 230, 210, 0.7)); animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.star path { fill: var(--cream); }
+.dot { width: var(--s, 0.3vw); aspect-ratio: 1; border-radius: 50%; background: var(--cream); opacity: 0.55; }
+@keyframes twinkle { 50% { opacity: 0.55; scale: 0.85; } }
+
+/* the word: ink 717px wide at 1250, cap 209px, ink centre y 396 (42.9vh) */
+.title {
+  position: absolute; z-index: 2; left: 50%; top: 43.55%; translate: -50% -50%; margin: 0;
+  font-weight: 700; font-size: 23.8vw; line-height: 0.8; letter-spacing: -0.035em; white-space: nowrap;
+  color: var(--cream);
+}
+
+/* decorative Japanese line under the title: a thin mincho, widely spaced, between two hairlines.
+   The title's ink bottom sits about 8.4vw below its centre, so this starts 11.8vw below it. */
+.title-ja {
+  position: absolute; z-index: 2; left: 50%; top: calc(43.55% + 11.8vw); translate: -50% 0; margin: 0;
+  display: flex; align-items: center; gap: 1.6vw; white-space: nowrap;
+  font: 500 max(12px, 1.4vw) / 1 "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  letter-spacing: 0.62em; margin-right: -0.62em; color: var(--cream); opacity: 0.88;
+}
+.title-ja::before, .title-ja::after { content: ""; width: 4.2vw; height: 1px; background: currentColor; opacity: 0.6; }
+.title-ja::after { margin-left: -0.62em; }
+
+/* the koi: a 3D model bent along a swimming spine (koi3d.js; flat-photo fallback in script.js), over the
+   title, with a soft shadow onto the letters */
+.koi {
+  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none;
+  opacity: 0.95; filter: drop-shadow(0 1.4vw 1.6vw rgba(60, 0, 6, 0.42));
+}
+
+.nav {
+  position: fixed; z-index: 20; top: 3.35vh; right: 2.64vw;
+  display: flex; align-items: center; gap: 1.1vw; height: max(40px, 5.84vh); padding: 0 1.9vw 0 1.6vw;
+  border: 0; border-radius: 999px; background: var(--cream); color: var(--ink); cursor: pointer;
+  font: 600 max(11px, 1.15vw) / 1 Outfit, sans-serif; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.nav .burger { width: max(16px, 1.6vw); height: 1.1vw; min-height: 11px; display: grid; align-content: space-between; }
+.nav .burger i { display: block; height: 2px; background: currentColor; border-radius: 1px; transition: transform 0.5s var(--io), opacity 0.3s; }
+.menu-open .nav .burger i:nth-child(1) { transform: translateY(calc(max(11px, 1.1vw) / 2 - 1px)) rotate(45deg); }
+.menu-open .nav .burger i:nth-child(2) { opacity: 0; }
+.menu-open .nav .burger i:nth-child(3) { transform: translateY(calc(1px - max(11px, 1.1vw) / 2)) rotate(-45deg); }
+.nav .label { display: grid; overflow: hidden; }
+.nav .label span { grid-area: 1 / 1; transition: transform 0.6s var(--io); }
+.nav .label span + span { transform: translateY(110%); }
+.menu-open .nav .label span:first-child { transform: translateY(-110%); }
+.menu-open .nav .label span + span { transform: none; }
+.nav .sep { width: 1px; align-self: stretch; margin: 1.6vh 0; background: rgba(0, 0, 0, 0.35); }
+
+.foot { position: absolute; z-index: 4; left: 2.88vw; bottom: 5vh; }
+.tagline { margin: 0 0 3.3vh; font-weight: 300; opacity: 0.95; font-size: max(14px, 1.5vw); line-height: 1.38; }
+.tagline:lang(ja) { font: 500 max(13px, 1.25vw) / 1.75 "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: 0.12em; }
+.mark { margin: 0; font: 400 max(28px, 3.3vw) / 1 Anton, Impact, sans-serif; letter-spacing: 0.005em; text-transform: uppercase; }
+.mark sup { font: 600 0.28em Outfit, sans-serif; vertical-align: 1.9em; margin-left: 0.15em; }
+
+/* menu (after the reference's menu): the page folds into the centre (clip to a point, scale 0.5) and the
+   menu comes forward out of a blur behind it; closing plays it backwards */
+.page {
+  position: fixed; inset: 0; z-index: 10; overflow: hidden;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); transform: scale(1);
+  transition: clip-path 1s var(--io) 0.2s, transform 1s var(--io) 0.2s;
+}
+.menu-open .page { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); transform: scale(0.5); transition-delay: 0s; }
+.menu { position: fixed; inset: 0; z-index: 5; background: var(--deep); perspective: 1000px; overflow: hidden; visibility: hidden; transition: visibility 0s 1.2s; }
+.menu-open .menu { visibility: visible; transition-delay: 0s; }
+.menu-content {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  transform: translateZ(350px); filter: blur(10px); opacity: 0;
+  transition: transform 1s var(--io), filter 1s var(--io), opacity 1s var(--io);
+}
+.menu-open .menu-content { transform: translateZ(0); filter: blur(0); opacity: 1; transition-delay: 0.2s; }
+.menu-links { flex: 1; padding-top: 10svh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; }
+.menu-link a { font: 400 clamp(2.4rem, 8.4vw, 14rem) / 1.08 Anton, Impact, sans-serif; letter-spacing: 0.005em; }
+.menu-secondary-links { display: flex; gap: 4rem; padding: 2rem 0; }
+.menu-secondary-link a { font: 600 max(12px, 1.04vw) / 1.1 Outfit, sans-serif; letter-spacing: 0.06em; }
+.menu a { position: relative; display: block; overflow: hidden; color: var(--cream); text-decoration: none; text-transform: uppercase; }
+.menu a .line { display: block; white-space: pre; }
+.menu a .clone { position: absolute; inset: 0; }
+/* hover: each letter rolls up and its copy rolls in from below, left to right (back right to left on leave) */
+.menu a .ch { display: inline-block; transition: transform 0.5s var(--out); transition-delay: var(--dl); }
+.menu a .clone .ch { transform: translateY(115%); }   /* fully below the clip, or the tops of the copy peek out */
+.menu a:hover .ch, .menu a:focus-visible .ch { transform: translateY(-115%); transition-delay: var(--de); }
+.menu a:hover .clone .ch, .menu a:focus-visible .clone .ch { transform: translateY(0); }
+.menu-footer { display: flex; align-items: flex-end; padding: 2.5rem 2.88vw; font: 600 max(11px, 0.9vw) / 1.3 Outfit, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+.menu-footer > * { flex: 1; margin: 0; }
+.menu-footer .muted { opacity: 0.5; }
+.menu-footer .mid { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.menu-footer .mid .mark { font-size: max(22px, 2vw); }
+.menu-footer .end { text-align: right; }
+
+@media (max-width: 720px) {
+  .menu-secondary-links { flex-direction: column; align-items: center; gap: 1rem; }
+  .menu-footer > :first-child, .menu-footer .end { display: none; }
+  .title { font-size: 26vw; top: 44%; }
+  .title-ja { top: calc(44% + 12vw); gap: 3vw; letter-spacing: 0.4em; margin-right: -0.4em; }
+  .title-ja::before, .title-ja::after { width: 7vw; }
+  .title-ja::after { margin-left: -0.4em; }
+  .foot { left: 6vw; bottom: 6vh; }
+  .nav { right: 5vw; top: 3vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; }
+  .page, .menu-content, .menu a .ch { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .menu-content { transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+<button class="nav" type="button" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="sep" aria-hidden="true"></span><span class="label"><span>Menu</span><span aria-hidden="true">Close</span></span>
+</button>
+
+<div class="menu" id="menu" aria-label="Menu" inert>
+  <div class="menu-content">
+    <nav class="menu-links" aria-label="Primary">
+      <div class="menu-link"><a href="#work">Work</a></div>
+      <div class="menu-link"><a href="#studio">Studio</a></div>
+      <div class="menu-link"><a href="#contact">Contact</a></div>
+      <div class="menu-secondary-links">
+        <div class="menu-secondary-link"><a href="#journal">Journal</a></div>
+        <div class="menu-secondary-link"><a href="#careers">Careers</a></div>
+        <div class="menu-secondary-link"><a href="#privacy">Privacy</a></div>
+      </div>
+    </nav>
+    <div class="menu-footer">
+      <p class="muted">&copy; 2026 Kohaku</p>
+      <div class="mid"><p class="muted">Identity studio</p><p class="mark">Kohaku<sup>®</sup></p></div>
+      <p class="muted end">Tokyo &mdash; Kyoto</p>
+    </div>
+  </div>
+</div>
+
+<main class="page">
+  <section class="hero" data-section="hero" aria-label="Kohaku">
+    <div class="sky" aria-hidden="true">
+      <svg class="star" viewBox="0 0 24 24" style="left:21.3vw;top:13.4vh;--s:2.9vw"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg>
+      <svg class="star" viewBox="0 0 24 24" style="left:83.6vw;top:76.8vh;--s:2.9vw;--d:-1.4s"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg>
+      <svg class="star" viewBox="0 0 24 24" style="left:30.7vw;top:22.9vh;--s:1vw;--d:-0.6s"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg>
+      <svg class="star" viewBox="0 0 24 24" style="left:74.9vw;top:30.4vh;--s:1vw;--d:-2.2s"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg>
+      <i class="dot" style="left:9vw;top:29vh"></i><i class="dot" style="left:15vw;top:50.3vh"></i>
+      <i class="dot" style="left:8.6vw;top:65.4vh"></i><i class="dot" style="left:29.9vw;top:67.6vh"></i>
+      <i class="dot" style="left:50vw;top:81.2vh"></i><i class="dot" style="left:57.1vw;top:85.5vh;--s:0.4vw"></i>
+      <i class="dot" style="left:62.5vw;top:60.9vh"></i><i class="dot" style="left:79.2vw;top:26.3vh"></i>
+      <i class="dot" style="left:81vw;top:34.4vh"></i><i class="dot" style="left:65vw;top:86.6vh"></i>
+      <i class="dot" style="left:31vw;top:87.9vh;--s:0.4vw"></i><i class="dot" style="left:90.5vw;top:40vh"></i>
+    </div>
+
+    <h1 class="title">Drift</h1>
+    <p class="title-ja" lang="ja">ゆらゆらしても、芯はぶれない</p>
+
+    <canvas class="koi" aria-hidden="true"></canvas>
+
+    <div class="foot">
+      <p class="tagline" lang="ja">長く使えて、事業とともに育つ<br>ブランドの仕組みをつくります</p>
+      <p class="mark">Kohaku<sup>®</sup></p>
+    </div>
+  </section>
+</main>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }</script>
+<script type="module">
+  // the koi (three.js, ~680 KB) loads only after the page has painted, so the title is never held back by it
+  const go = () => import('./koi3d.js');
+  if (document.readyState === 'complete') setTimeout(go, 0); else addEventListener('load', () => setTimeout(go, 0), { once: true });
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

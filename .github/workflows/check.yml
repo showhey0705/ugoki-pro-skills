@@ -1,0 +1,32 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate.mjs
+      - run: npm i --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: 作品を全部開いて確かめる
+        run: |
+          for work in plugins/ugoki-pro/skills/*/works/*/; do
+            echo "::group::$work"
+            node shared/check.mjs "$work/src" "shots/$(basename "$work")" || failed=1
+            echo "::endgroup::"
+          done
+          exit ${failed:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
+          retention-days: 7

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja" data-ready-marker="html.ready">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NACRELLE｜色見本をお取り寄せする</title>
+<meta name="description" content="見る角度で色が移ろう真珠層の塗料 NACRELLE。色見本 3 枚を送料無料でお届けします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* One CTA section. The headline, the copy and a CSS pill button paint first; the balloon (three.js, balloon.js)
+   loads when the section comes near the screen, drops onto the floor and takes over the pill's place. */
+:root {
+  --night: #07060d; --ink: #f3f1fb; --mute: rgba(243, 241, 251, 0.64); --line: rgba(196, 184, 255, 0.34);
+  --cyan: #8eeeff; --violet: #b49bff; --pink: #ff9bd8; --gold: #ffd98a;
+  --pad: clamp(20px, 4.4vw, 68px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--night); }
+body { font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.holo {
+  position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1040px; overflow: hidden;
+  touch-action: pan-y; isolation: isolate;
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 62%, rgba(150, 120, 255, 0.16), rgba(150, 120, 255, 0) 100%),
+    radial-gradient(ellipse 30% 22% at 34% 58%, rgba(110, 230, 255, 0.08), rgba(110, 230, 255, 0) 100%),
+    radial-gradient(ellipse 30% 22% at 66% 64%, rgba(255, 140, 210, 0.08), rgba(255, 140, 210, 0) 100%),
+    linear-gradient(180deg, #05040a 0%, var(--night) 46%, #0b0914 100%);
+}
+.holo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s ease; }
+.holo.is-live .holo-canvas { opacity: 1; }
+
+.holo-copy { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: clamp(56px, 11vh, 120px); text-align: center; pointer-events: none; }
+.holo-eyebrow { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 19px; letter-spacing: 0.04em; margin-bottom: 18px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet) 36%, var(--pink) 66%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.holo-title { font-weight: 500; font-size: clamp(30px, 4.1vw, 60px); line-height: 1.32; letter-spacing: 0.04em; margin-bottom: 18px; }
+.holo-lead { font-size: clamp(14px, 1.1vw, 16px); line-height: 1.9; color: var(--mute); }
+
+/* the main CTA: a pill before the balloon is live, then a see-through cover over the balloon (balloon.js sets its box) */
+.holo-btn {
+  position: absolute; z-index: 3; left: 50%; top: 60%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; justify-content: center; min-width: 260px; padding: 22px 40px; border-radius: 999px;
+  font-weight: 700; font-size: 17px; letter-spacing: 0.08em; color: #211a47;
+  background: linear-gradient(115deg, #c9f6ff 0%, #ddd0ff 32%, #ffd3ee 62%, #ffeccb 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 14px rgba(120, 90, 200, 0.28), 0 18px 40px rgba(120, 90, 220, 0.3);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.holo.is-live .holo-btn { transform: none; min-width: 0; padding: 0; border-radius: 40%; background: none; box-shadow: none; color: transparent; cursor: pointer; }
+.holo-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 6px; }
+@media (hover: hover) { .holo:not(.is-live) .holo-btn:hover { transform: translate(-50%, calc(-50% - 2px)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 14px rgba(120, 90, 200, 0.28), 0 22px 54px rgba(140, 100, 240, 0.45); } }
+
+.holo-foot { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(28px, 7vh, 72px); display: grid; justify-items: center; gap: 12px; text-align: center; }
+.holo-more { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.06em; padding: 6px 2px; border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
+.holo-more svg { width: 14px; height: 14px; transition: transform 0.25s; }
+.holo-more:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+@media (hover: hover) { .holo-more:hover { border-color: var(--pink); } .holo-more:hover svg { transform: translateX(3px); } }
+.holo-note { font-size: 12px; letter-spacing: 0.05em; color: var(--mute); }
+.holo-hint { font-size: 11px; letter-spacing: 0.08em; color: rgba(243, 241, 251, 0.42); opacity: 0; transition: opacity 0.8s ease 1.4s; }
+.holo.is-live .holo-hint { opacity: 1; }
+.holo-hint-touch { display: none; }
+@media (hover: none) { .holo-hint-mouse { display: none; } .holo-hint-touch { display: inline; } }
+
+@media (max-width: 640px) {
+  .holo-copy { top: clamp(48px, 9vh, 88px); }
+  .holo-eyebrow { font-size: 17px; margin-bottom: 14px; }
+  .holo-title { font-size: clamp(27px, 8vw, 34px); margin-bottom: 14px; }
+  .holo-lead { font-size: 13px; line-height: 1.85; }
+  .holo-btn { top: 57%; min-width: 230px; padding: 20px 32px; font-size: 16px; }
+  .holo-br { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .holo-canvas, .holo-btn, .holo-hint { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="holo" data-section="holo-cta" data-holo aria-labelledby="holo-title">
+    <canvas class="holo-canvas" data-holo-canvas aria-hidden="true"></canvas>
+    <div class="holo-copy">
+      <p class="holo-eyebrow">Nacrelle — pearl-film paint</p>
+      <h2 class="holo-title" id="holo-title">見る角度で、<span class="holo-br">色が移ろう。</span></h2>
+      <p class="holo-lead">真珠層の塗料の色見本 3 枚を、送料無料でお届けします。</p>
+    </div>
+    <a class="holo-btn" href="#" draggable="false" data-holo-hit aria-label="色見本を無料でお取り寄せする">お取り寄せする</a>
+    <div class="holo-foot">
+      <a class="holo-more" href="#">全 24 色の一覧を見る<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <p class="holo-note">登録不要｜3 営業日以内に発送</p>
+      <p class="holo-hint" aria-hidden="true"><span class="holo-hint-mouse">ドラッグで回り、押すとへこみ、離すと落ち直します</span><span class="holo-hint-touch">横になぞると回り、たたくと落ち直します</span></p>
+    </div>
+  </section>
+</main>
+<script type="module">
+  // The text and the pill are the page. The balloon (three.js) loads when the section is near the screen.
+  // Reduced motion or no WebGL2: the pill stays.
+  const section = document.querySelector('[data-holo]');
+  const canvas = section.querySelector('[data-holo-canvas]');
+  const hit = section.querySelector('[data-holo-hit]');
+  const recorder = !!window.__vt; // the library's flip-book recorder (frozen clock, software GL is fine there)
+  const ready = () => document.documentElement.classList.add('ready');
+  const probe = () => {
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2');
+      if (!gl) return 'none';
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return /swiftshader|llvmpipe|software|basic render/i.test(name) ? 'software' : 'gpu';
+    } catch { return 'none'; }
+  };
+  let started = false;
+  const start = async () => {
+    if (started) return;
+    started = true;
+    const kind = probe.cached ?? probe();
+    if (kind === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches) return ready();
+    try {
+      const { startBalloon } = await import('./balloon.js');
+      await startBalloon(section, canvas, {
+        look: new URLSearchParams(location.search).get('look') === 'demo' ? 'demo' : 'holo',
+        hit, software: kind === 'software',
+        centerY: (w, h) => (w <= 640 ? 0.57 : 0.6), // same as the pill's top (CSS)
+      });
+      section.classList.add('is-live');
+    } catch (e) { console.warn('balloon off:', e.message); }
+    ready();
+  };
+  // a software renderer (no GPU) waits for the first input, so a page that is only looked at stays light
+  const INPUT = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'pointermove'];
+  const near = () => {
+    if (recorder || probe.cached !== 'software') return start();
+    const go = () => { INPUT.forEach((t) => removeEventListener(t, go)); start(); };
+    ready(); // the pill is the page until then
+    INPUT.forEach((t) => addEventListener(t, go, { passive: true }));
+  };
+  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); probe.cached = probe(); near(); } }, { rootMargin: '300px 0px' });
+  const boot = () => (recorder ? start() : io.observe(section));
+  if (document.readyState === 'complete') boot(); else addEventListener('load', boot, { once: true });
+</script>
+</body>
+</html>
